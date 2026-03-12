@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVL Tree Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>AVL Tree Insertion & Balancing Visualizer</h1>
+    </header>
+
+    <section class="controls">
+      <div class="input-row">
+        <label for="insertInput">Insert value(s):</label>
+        <input
+          id="insertInput"
+          type="text"
+          placeholder="e.g. 10 20 30 40 or 15, 3, 7"
+        />
+        <button id="insertBtn">Insert</button>
+        <button id="autoPlayBtn">Auto Play</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+      <div class="options-row">
+        <label><input type="checkbox" id="showHeights" checked /> Show heights</label>
+        <label><input type="checkbox" id="showBF" checked /> Show balance factors</label>
+        <label><input type="checkbox" id="showRotations" checked /> Highlight rotations</label>
+      </div>
+    </section>
+
+    <section class="main">
+      <div class="tree-container">
+        <svg id="treeSvg"></svg>
+      </div>
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Current Operation</h2>
+          <pre id="operationLog" class="log"></pre>
+        </div>
+        <div class="panel">
+          <h2>Preorder Traversal</h2>
+          <div id="preorderOutput" class="traversal"></div>
+        </div>
+        <div class="panel">
+          <h2>Legend</h2>
+          <ul class="legend">
+            <li><span class="legend-circle node-regular"></span> Regular node</li>
+            <li><span class="legend-circle node-insert"></span> Node being inserted</li>
+            <li><span class="legend-circle node-unbalanced"></span> Unbalanced node</li>
+            <li><span class="legend-circle node-rotated"></span> Node participating in rotation</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    
+  </div>
+
+  <script src="avl.js"></script>
+  <script src="visualizer.js"></script>
+</body>
+</html>
+
